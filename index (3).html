@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Terpek: reseñas, Google Maps y asistentes para tu negocio</title>
+<meta name="description" content="Placas con QR para conseguir reseñas, tu ficha de Google Maps arreglada y asistentes que responden WhatsApp por ti. Para negocios de toda Colombia.">
+<meta name="theme-color" content="#0c2a2e">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Terpek: que tu negocio se vea, se encuentre y trabaje solo">
+<meta property="og:description" content="Prueba cómo se vería la placa de reseñas de tu negocio, en 10 segundos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&family=Fraunces:wght@700;900&family=Bowlby+One&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfessionalService","name":"Terpek","description":"Placas QR para reseñas, optimización de Google Maps y automatización de WhatsApp para negocios.","areaServed":"CO","address":{"@type":"PostalAddress","addressLocality":"Suesca","addressRegion":"Cundinamarca","addressCountry":"CO"}}
+</script>
+<style>
+:root{
+  --bg:#0c2a2e; --deep:#071c1f; --card:#123a3f; --line:#1f5459; --text:#f2f7f5; --muted:#9bbcb6;
+  --sun:#ffc72c; --mint:#7be0c3;
+  --display:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.05rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.08;letter-spacing:-.02em}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;padding:.9rem 1.5rem;border-radius:14px;font:600 1rem var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn-sun{background:var(--sun);color:#1a1500}
+.btn-sun:hover{background:#ffd75e}
+.btn-line{border-color:var(--line);color:var(--text);background:transparent}
+.btn-line:hover{border-color:var(--mint)}
+
+.bar{position:sticky;top:0;z-index:20;background:rgba(12,42,46,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:800 1.45rem var(--display);text-decoration:none;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--sun)}
+.bar nav{display:flex;align-items:center;gap:1.6rem}
+.bar nav a:not(.btn){color:var(--muted);text-decoration:none;font-size:.95rem}
+.bar nav a:not(.btn):hover{color:var(--text)}
+.bar .btn{padding:.55rem 1.1rem;font-size:.92rem}
+@media(max-width:700px){.bar nav a:not(.btn){display:none}}
+
+/* Hero */
+.hero{padding:clamp(36px,6vw,80px) 0 clamp(48px,7vw,96px)}
+.hero .wrap>div{max-width:780px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800}
+.hero .lead{margin-top:1.3rem;color:var(--muted);font-size:1.15rem;max-width:30em}
+.hero .lead b{color:var(--text);font-weight:600}
+.hero .proof{margin-top:1.8rem;display:flex;align-items:center;gap:1rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:16px;background:var(--deep);max-width:30em}
+.proof strong{font:800 2.1rem var(--display);color:var(--sun);line-height:1;white-space:nowrap}
+.proof span{color:var(--muted);font-size:.95rem;line-height:1.4}
+
+/* Generador */
+.lab{padding:clamp(52px,8vw,100px) 0;background:var(--deep);border-block:1px solid var(--line)}
+.lab h2{font-size:clamp(1.9rem,4.4vw,3rem);font-weight:800;max-width:17em}
+.lab .sub{margin-top:.9rem;color:var(--muted);max-width:38em;font-size:1.1rem}
+.studio{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(24px,4vw,56px);margin-top:2.4rem;align-items:start}
+.ctrl{display:grid;gap:20px}
+.gl,.grp label{display:block;font-size:.88rem;color:var(--muted);margin-bottom:.5rem}
+.grp input[type=text],.grp select{width:100%;padding:.8rem .9rem;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 1rem var(--body)}
+.grp input::placeholder{color:#6f958f;font-weight:400}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:.55rem .95rem;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:600 .9rem var(--body);cursor:pointer;transition:background .15s,transform .15s}
+.seg button:hover{transform:translateY(-2px)}
+.seg button[aria-pressed="true"]{background:var(--sun);color:#1a1500;border-color:var(--sun)}
+.seg.sg button{border-color:var(--mint);color:var(--mint);background:transparent}
+.seg.sg button:hover{background:var(--mint);color:#06201a}
+.themes{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.themes button{width:38px;height:38px;border-radius:50%;border:3px solid transparent;cursor:pointer;padding:0;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);box-shadow:0 0 0 1px var(--line);transition:transform .15s}
+.themes button:hover{transform:scale(1.12) rotate(8deg)}
+.themes button[aria-pressed="true"]{border-color:var(--text)}
+.pick{display:flex;gap:14px;margin-top:12px;font-size:.88rem;color:var(--muted)}
+.pick label{display:flex;align-items:center;gap:8px;margin:0}
+.pick input{width:40px;height:30px;padding:0;border:0;border-radius:8px;background:none;cursor:pointer}
+#shuffle{justify-self:start}
+
+.stage{position:sticky;top:84px;display:grid;justify-items:center;padding:34px 16px 26px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(120% 80% at 50% 0,#17484e,var(--bg) 70%)}
+.tilt{perspective:900px;width:100%;max-width:310px;animation:float 5s ease-in-out infinite}
+.pf{transition:transform .2s ease-out;transform-style:preserve-3d}
+.pw{filter:var(--fx)}
+.plate{position:relative;aspect-ratio:3/4;background:var(--pb);color:var(--pt);padding:24px 22px 22px;display:flex;flex-direction:column;align-items:center;text-align:center;overflow:hidden;border-radius:18px;transition:background .3s,color .3s}
+.plate::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.3) 50%,transparent 58%);transform:translateX(-130%);animation:shine 6s ease-in-out 1.5s infinite;pointer-events:none}
+.plate.pop{animation:pop .5s cubic-bezier(.3,1.7,.5,1)}
+.s-arc{border-radius:999px 999px 18px 18px;padding-top:54px}
+.s-cut{border-radius:0;clip-path:polygon(15% 0,100% 0,100% 85%,85% 100%,0 100%,0 15%)}
+.s-shield{border-radius:0;padding-bottom:58px;clip-path:polygon(0 0,100% 0,100% 76%,50% 100%,0 76%)}
+.s-blob{border-radius:44% 56% 52% 48% / 36% 40% 60% 64%;padding-top:44px}
+.pl-badge{width:48px;height:48px;border-radius:50%;background:var(--pn);color:var(--pb);display:grid;place-items:center;font-size:1.4rem;flex:none;animation:beat 3s ease-in-out infinite}
+.pl-name{font-family:var(--pfont);font-weight:800;font-size:30px;line-height:1.05;color:var(--pn);width:100%;min-height:84px;display:grid;place-items:center;overflow-wrap:anywhere;margin-top:10px}
+.pl-ask{font-size:.92rem;margin-top:.3rem;opacity:.92;min-height:1.4em}
+.pl-qr{margin-top:auto;background:#fff;border-radius:12px;padding:9px;width:58%;aspect-ratio:1;display:grid;place-items:center;color:#111;font-weight:700;animation:pop .5s .1s both}
+.pl-qr svg{width:100%;height:100%;display:block}
+.pl-foot{margin-top:.6rem;font-size:.82rem;font-weight:600;color:var(--pn)}
+.base{width:84%;max-width:270px;height:20px;border-radius:6px;background:linear-gradient(var(--pn2,#fff),rgba(0,0,0,.45));margin-top:-4px;opacity:.85}
+.stage .btn{width:100%;margin-top:1.4rem}
+.stage .tip{margin-top:.7rem;font-size:.85rem;color:var(--muted);text-align:center}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes shine{0%,55%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+@keyframes pop{0%{transform:scale(.88) rotate(-3deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes beat{50%{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.tilt,.plate::after,.pl-badge{animation:none}}
+@media(max-width:860px){.studio{grid-template-columns:1fr}.stage{position:static;order:-1}}
+
+/* Lo que ganas */
+.gain{padding:clamp(52px,8vw,100px) 0}
+.gain h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800;max-width:15em}
+.gain h2 em{font-style:normal;background:var(--sun);color:#1a1500;padding:0 .25em;border-radius:10px}
+.gain .sub{margin-top:1rem;color:var(--muted);max-width:36em;font-size:1.1rem}
+.gg{margin-top:2.6rem;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gg article{padding:1.6rem;border-radius:20px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--sun);transition:transform .2s}
+.gg article:hover{transform:translateY(-4px)}
+.gg h3{font-size:1.6rem;color:var(--sun)}
+.gg p{margin-top:.6rem;color:var(--text)}
+@media(max-width:860px){.gg{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.gg{grid-template-columns:1fr}}
+
+/* Secciones */
+.block{padding:clamp(52px,8vw,100px) 0;border-top:1px solid var(--line)}
+.block h2{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:800;max-width:17em}
+.block .sub{margin-top:1rem;color:var(--muted);max-width:36em;font-size:1.1rem}
+
+.pains{margin:2.6rem 0 0;display:grid;gap:14px}
+.pain{display:grid;grid-template-columns:1fr 1fr 150px;gap:24px;align-items:center;padding:1.3rem 1.5rem;background:var(--card);border-radius:18px;border:1px solid var(--line)}
+.pain h3{font-size:1.2rem}
+.pain .fix{color:var(--muted)}
+.pain .fix b{color:var(--mint);font-weight:600}
+.pain .save{font:800 1.1rem var(--display);color:var(--sun);text-align:right;line-height:1.2}
+.pain .save small{display:block;font:400 .8rem var(--body);color:var(--muted)}
+@media(max-width:760px){.pain{grid-template-columns:1fr;gap:8px}.pain .save{text-align:left}}
+
+.svc{margin:2.6rem 0 0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.svc article{padding:1.8rem;border-radius:22px;background:var(--deep);border:1px solid var(--line)}
+.svc article:first-child{grid-column:1/-1;background:var(--sun);color:#1a1500;border-color:var(--sun)}
+.svc article:first-child p{color:#3d3300}
+.svc h3{font-size:1.5rem}
+.svc p{margin-top:.6rem;color:var(--muted)}
+@media(max-width:700px){.svc{grid-template-columns:1fr}}
+
+.case{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,56px);align-items:center;margin-top:2.6rem}
+.case .photos{display:grid;gap:14px}
+.ph{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);aspect-ratio:4/5;position:relative}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{font-size:.88rem;color:var(--muted);margin-top:.5rem}
+.photos figure{margin:0}
+.bars{display:grid;gap:16px;margin-top:1.8rem}
+.row{display:grid;grid-template-columns:76px 1fr;gap:14px;align-items:center;color:var(--muted);font-size:.95rem}
+.track{height:46px;background:var(--deep);border-radius:12px;overflow:hidden}
+.fill{height:100%;display:flex;align-items:center;padding-inline:14px;font:800 1.2rem var(--display);border-radius:12px;color:#1a1500;background:var(--mint);width:var(--w)}
+.fill.then{background:#5d8a85;color:#fff;min-width:48px}
+.case p.note{margin-top:1.4rem;color:var(--muted)}
+@media(max-width:800px){.case{grid-template-columns:1fr}}
+
+.me{display:grid;grid-template-columns:260px 1fr;gap:clamp(24px,5vw,56px);align-items:center;margin-top:2.4rem;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,40px)}
+.me .face{aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--deep);border:3px solid var(--sun);display:grid;place-items:center;font:800 5rem var(--display);color:var(--sun)}
+.me .face img{width:100%;height:100%;object-fit:cover;display:block}
+.me h2{font-size:clamp(1.8rem,3.6vw,2.5rem)}
+.me p{margin-top:1rem;color:var(--muted)}
+.me ul{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;gap:.6rem}
+.me li{padding-left:1.7rem;position:relative}
+.me li::before{content:"";position:absolute;left:0;top:.5em;width:.8rem;height:.8rem;border-radius:50%;background:var(--mint)}
+@media(max-width:720px){.me{grid-template-columns:1fr}.me .face{max-width:200px}}
+
+.steps{list-style:none;margin:2.6rem 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.steps li{counter-increment:s;padding:1.6rem;border-radius:20px;background:var(--deep);border:1px solid var(--line)}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sun);color:#1a1500;font:800 1.1rem var(--display);margin-bottom:1rem}
+.steps h3{font-size:1.25rem}
+.steps p{margin-top:.5rem;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+.final{background:var(--sun);color:#1a1500;border-radius:28px;padding:clamp(32px,6vw,72px);text-align:center}
+.final h2{margin-inline:auto;font-size:clamp(2rem,5vw,3.4rem)}
+.final p{margin:1rem auto 0;max-width:30em;color:#3d3300}
+.final .btn{margin-top:1.8rem;background:#1a1500;color:var(--sun)}
+.final .btn:hover{background:#000}
+footer{padding:32px 0 56px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{text-decoration:none}
+footer a:hover{color:var(--text)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="logo" href="#top">Terpek<i>.</i></a>
+    <nav aria-label="Principal">
+      <a href="#problemas">Problemas que resuelvo</a>
+      <a href="#caso">Resultado real</a>
+      <a href="#quien">Quién soy</a>
+      <a href="#generador">Diseña tu placa</a>
+      <a class="btn btn-sun" data-wa href="https://wa.me/573202860719">Escríbeme</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Que tu negocio se vea, se encuentre y trabaje solo.</h1>
+        <p class="lead">Placas con QR para que tus clientes te dejen reseñas, tu ficha de Google Maps bien armada y asistentes que contestan WhatsApp por ti. <b>No necesitas un negocio grande para empezar.</b> Solo ganas de dejar de perder clientes.</p>
+        <div class="proof">
+          <strong>1 → 27</strong>
+          <span>reseñas en Google en un solo mes para el gimnasio Skalibur, con una placa en el mostrador.</span>
+        </div>
+        <div style="margin-top:1.6rem;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-sun" data-wa href="https://wa.me/573202860719">Escríbeme por WhatsApp</a><a class="btn btn-line" href="#generador">Diseña tu placa</a></div>
+      </div>
+
+    </div>
+  </section>
+  <section class="block" id="problemas">
+    <div class="wrap">
+      <h2>Lo que te quita tiempo hoy tiene arreglo</h2>
+      <p class="sub">Estas cosas le pasan a casi todo negocio pequeño. Cada una que sigues haciendo a mano es tiempo que no estás vendiendo.</p>
+      <div class="pains">
+        <div class="pain"><div><h3>Contestas lo mismo en WhatsApp todo el día</h3></div><p class="fix"><b>Un asistente responde por ti</b> horarios, precios y ubicación, también de noche y los domingos.</p><div class="save">Horas cada semana<small>que vuelven a ti</small></div></div>
+        <div class="pain"><div><h3>Los clientes no te encuentran en Google</h3></div><p class="fix"><b>Arreglo tu ficha de Google Maps</b> con fotos, horarios y datos al día para que salgas cuando buscan cerca.</p><div class="save">Más visitas<small>de gente que ya te busca</small></div></div>
+        <div class="pain"><div><h3>Tienes pocas reseñas, o ninguna</h3></div><p class="fix"><b>La placa con QR</b> les deja la reseña a un escaneo de distancia. Sin pedir ni insistir.</p><div class="save">Reseñas cada mes<small>sin esfuerzo extra</small></div></div>
+        <div class="pain"><div><h3>Reservas y pedidos anotados en un cuaderno</h3></div><p class="fix"><b>Todo llega ordenado</b> a tu celular y el cliente recibe su recordatorio solo.</p><div class="save">Menos olvidos<small>y menos citas perdidas</small></div></div>
+        <div class="pain"><div><h3>No sabes qué publicar en redes</h3></div><p class="fix"><b>Hago reels con IA</b> usando tus propias fotos y videos, listos para Instagram y TikTok.</p><div class="save">Contenido listo<small>sin grabar nada nuevo</small></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="gain" id="ganas">
+    <div class="wrap">
+      <h2>Lo que <em>gana tu negocio</em> al trabajar conmigo</h2>
+      <p class="sub">Esto es lo que más buscan los emprendedores, y lo que cambia cuando tus clientes te encuentran y tú dejas de hacer todo a mano.</p>
+      <div class="gg">
+        <article><h3>Más clientes nuevos</h3><p>Con más reseñas y mejor posición en Google Maps, te eligen a ti antes que a la competencia.</p></article>
+        <article><h3>Más tiempo libre</h3><p>El asistente contesta lo repetitivo y tú te dedicas a atender y a vender.</p></article>
+        <article><h3>Imagen profesional</h3><p>Una placa hecha a tu medida muestra a primera vista que tu negocio es serio.</p></article>
+        <article><h3>Confianza de entrada</h3><p>Los clientes nuevos ven las opiniones de otros antes de llegar, y eso los convence.</p></article>
+        <article><h3>Clientes que vuelven</h3><p>Recordatorios y mensajes automáticos para que no se olviden de ti.</p></article>
+        <article><h3>Atención 24 horas</h3><p>Mientras duermes o descansas, tu negocio sigue respondiendo y tomando pedidos.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="servicios">
+    <div class="wrap">
+      <h2>Cuatro herramientas, tú eliges por dónde empezar</h2>
+      <div class="svc">
+        <article><h3>Placa con QR y NFC para reseñas</h3><p>Una pieza diseñada con la imagen de tu negocio, que se ve bien en el mostrador y trae clientes nuevos. Es lo más rápido para empezar a ver resultados.</p></article>
+        <article><h3>Google Maps al día</h3><p>Ficha completa, fotos y respuestas a tus reseñas para que te elijan frente a la competencia.</p></article>
+        <article><h3>Asistente de WhatsApp</h3><p>Tu empleado que nunca duerme: responde preguntas, toma reservas y avisa a tus clientes. Se conecta con las apps que ya usas.</p></article>
+        <article><h3>Reels con IA</h3><p>Videos cortos hechos con lo que ya tienes, para que tu negocio se vea activo.</p></article>
+        <article><h3>Página web sencilla</h3><p>Rápida en celular, con botón de WhatsApp, mapa y preguntas frecuentes.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="caso">
+    <div class="wrap">
+      <h2>Un mes, una placa, 26 reseñas más</h2>
+      <div class="case">
+        <div>
+          <p class="sub" style="margin-top:0">El gimnasio Skalibur tenía una sola reseña en Google. Puse su placa en el mostrador y los mismos clientes de siempre empezaron a dejar la suya.</p>
+          <div class="bars" role="img" aria-label="Skalibur pasó de 1 a 27 reseñas en un mes">
+            <div class="row">Antes<div class="track"><div class="fill then" style="--w:4%">1</div></div></div>
+            <div class="row">Un mes después<div class="track"><div class="fill" style="--w:100%">27</div></div></div>
+          </div>
+          <p class="note">Lo único que cambió fue facilitarles el paso. Tu negocio también puede tener esa placa.</p>
+        </div>
+        <div class="photos">
+          <figure><div class="ph"><img src="img/skalibur.jpg" alt="Placa con QR del gimnasio Skalibur" loading="lazy" onerror="this.remove()"></div><figcaption>Placa de Skalibur Gym</figcaption></figure>
+        </div>
+      </div>
+      <div class="case" style="margin-top:3rem">
+        <div class="photos"><figure><div class="ph"><img src="img/clinica.jpg" alt="Placa con QR para una clínica pediátrica" loading="lazy" onerror="this.remove()"></div><figcaption>Placa para una clínica</figcaption></figure></div>
+        <div>
+          <h3 style="font-size:1.8rem">Cada placa se diseña para ese negocio</h3>
+          <p class="sub">Colores, logo y servicios del negocio. No es una plantilla igual para todos: es una pieza que se ve como si hubiera sido hecha para tu local.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block" id="quien">
+    <div class="wrap">
+      <div class="me">
+        <div class="face"><img src="img/favian.jpg" alt="Favian, fundador de Terpek" onerror="this.remove();this.parentNode.textContent='F'"></div>
+        <div>
+          <h2>Soy Favian, tengo 21 años y diseño cada placa yo mismo</h2>
+          <p>Aprendí por mi cuenta y llevo un año ayudando a negocios a usar herramientas digitales sin complicarse. Hablas conmigo directamente, no con una empresa gigante.</p>
+          <ul>
+            <li>Vivo en Suesca, Cundinamarca, y trabajo con negocios de toda Colombia.</li>
+            <li>Diseño cada placa con la imagen de tu negocio.</li>
+            <li>Te explico todo en palabras simples, sin tecnicismos.</li>
+            <li>Respondo yo mismo por WhatsApp.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <h2>Así de simple es empezar</h2>
+      <ol class="steps">
+        <li><h3>Me cuentas de tu negocio</h3><p>Por WhatsApp, sin formularios. Si diseñaste tu placa aquí abajo, ya me llega tu diseño.</p></li>
+        <li><h3>Te muestro la propuesta</h3><p>Diseño y plan a tu medida, para que veas cómo quedaría antes de decidir.</p></li>
+        <li><h3>Lo dejo funcionando</h3><p>Entrego todo listo y te acompaño para que lo uses con confianza.</p></li>
+      </ol>
+    </div>
+  </section>
+  <section class="lab" id="generador">
+    <div class="wrap">
+      <h2>Ahora hazla tuya: diseña la placa de tu negocio</h2>
+      <p class="sub">Ya viste lo que puede cambiar en tu negocio. Juega con la forma, el estilo, los colores y la letra, y cuando te guste, me llega tu diseño con un toque.</p>
+      <div class="studio">
+        <div class="ctrl">
+          <div class="grp"><label for="gname">Nombre de tu negocio</label><input id="gname" type="text" maxlength="28" autocomplete="off" placeholder="Ej: Panadería Doña Rosa"></div>
+          <div class="grp"><label for="gtype">Tipo de negocio</label>
+            <select id="gtype">
+              <option value="food">Restaurante o café</option>
+              <option value="gym">Gimnasio</option>
+              <option value="health">Salud o consultorio</option>
+              <option value="stay">Hospedaje</option>
+              <option value="beauty">Belleza o barbería</option>
+              <option value="shop">Tienda</option>
+            </select>
+          </div>
+          <div class="grp"><span class="gl">Estilos sugeridos para tu tipo de negocio</span><div class="seg sg" id="sugg"></div></div>
+          <div class="grp"><span class="gl">Forma</span><div class="seg" id="shapes"></div></div>
+          <div class="grp"><span class="gl">Estilo</span><div class="seg" id="styles"></div></div>
+          <div class="grp"><span class="gl">Letra</span><div class="seg" id="fonts"></div></div>
+          <div class="grp"><span class="gl">Colores</span><div class="themes" id="themes"></div>
+            <div class="pick"><label>Tu fondo <input type="color" id="cb" value="#16213e"></label><label>Tu acento <input type="color" id="ca" value="#ffc72c"></label></div></div>
+          <div class="grp"><label for="gslogan">Tu frase (opcional)</label><input id="gslogan" type="text" maxlength="40" autocomplete="off" placeholder="Ej: Tu opinión nos hace mejores"></div>
+          <button class="btn btn-line" id="shuffle" type="button">Sorpréndeme</button>
+        </div>
+        <div class="stage">
+          <div class="tilt" id="tilt"><div class="pf" id="pf"><div class="pw" id="pw">
+            <div class="plate s-rect" id="plate" aria-label="Vista previa de tu placa">
+              <div class="pl-badge" id="pbadge"></div>
+              <div class="pl-name" id="pname">Tu Negocio</div>
+              <div class="pl-ask" id="pask"></div>
+              <div class="pl-qr" id="pqr">QR</div>
+              <div class="pl-foot">Escanea y deja tu reseña</div>
+            </div>
+          </div></div></div>
+          <div class="base" id="base"></div>
+          <a class="btn btn-sun" id="gcta" data-wa href="https://wa.me/573202860719">Quiero esta placa para mi negocio</a>
+          <p class="tip">Escanea el QR con tu celular: te lleva a mi WhatsApp con tu diseño ya escrito.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap">
+      <div class="final">
+        <h2>Tu competencia ya está en Google. Y tú, ¿cuándo?</h2>
+        <p>Escríbeme y te cuento, sin compromiso, qué haría primero en tu negocio.</p>
+        <a class="btn" data-wa href="https://wa.me/573202860719">Hablar con Favian por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y"></span> Terpek. Suesca, Cundinamarca, Colombia.</span>
+    <span><a data-wa href="https://wa.me/573202860719">WhatsApp</a> <a data-ig href="#" rel="noopener" style="margin-left:1rem">Instagram</a></span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// EDITA AQUÍ
+const CONFIG = {
+  whatsapp: "573202860719",
+  instagram: "", // tu usuario sin @. Vacío = el enlace se oculta.
+  mensaje: "Hola Favian, vi Terpek y quiero información para mi negocio."
+};
+const $ = id => document.getElementById(id);
+const waLink = text => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
+document.querySelectorAll("[data-wa]").forEach(a => a.href = waLink(CONFIG.mensaje));
+document.querySelectorAll("[data-ig]").forEach(a => CONFIG.instagram ? a.href = "https://instagram.com/" + CONFIG.instagram : a.remove());
+$("y").textContent = new Date().getFullYear();
+
+const TYPES = {
+  food:{ask:"¿Qué tal estuvo todo?",label:"restaurante o café",icon:"🍽️"},
+  gym:{ask:"¿Cómo va tu entrenamiento?",label:"gimnasio",icon:"💪"},
+  health:{ask:"¿Cómo fue tu atención?",label:"salud o consultorio",icon:"✚"},
+  stay:{ask:"¿Cómo fue tu estadía?",label:"hospedaje",icon:"🛏️"},
+  beauty:{ask:"¿Te encantó tu cita?",label:"belleza o barbería",icon:"✂️"},
+  shop:{ask:"¿Cómo fue tu compra?",label:"tienda",icon:"🛍️"}
+};
+const THEMES = [
+  {n:"Noche",b:"#16213e",a:"#ffc72c"},{n:"Esmeralda",b:"#0e1512",a:"#2bd576"},
+  {n:"Vino",b:"#5c1530",a:"#ffd1dc"},{n:"Océano",b:"#0a5c66",a:"#ffffff"},
+  {n:"Sol",b:"#ffc72c",a:"#1a1500"},{n:"Coral",b:"#e4572e",a:"#fff1d6"}
+];
+const SHAPES = {rect:"Clásica",arc:"Arco",cut:"Esquinas",shield:"Escudo",blob:"Orgánica"};
+const STYLES = {d3:"Capas 3D",neon:"Neón",classic:"Elegante",light:"Claro"};
+const FONTS = {modern:["Moderna","'Bricolage Grotesque',sans-serif"],serif:["Elegante","'Fraunces',serif"],bold:["Potente","'Bowlby One','Bricolage Grotesque',sans-serif"]};
+const PRESETS = {
+  food:[{n:"Cálido",shape:"arc",style:"classic",theme:2,font:"serif"},{n:"Cocina moderna",shape:"rect",style:"d3",theme:5,font:"modern"}],
+  gym:[{n:"Fuerza",shape:"cut",style:"neon",theme:1,font:"bold"},{n:"Hierro",shape:"shield",style:"d3",theme:0,font:"bold"}],
+  health:[{n:"Confianza",shape:"rect",style:"light",theme:3,font:"modern"},{n:"Cercano",shape:"arc",style:"classic",theme:3,font:"serif"}],
+  stay:[{n:"Acogedor",shape:"arc",style:"light",theme:4,font:"serif"},{n:"Brisa",shape:"blob",style:"classic",theme:3,font:"modern"}],
+  beauty:[{n:"Glamour",shape:"blob",style:"neon",theme:2,font:"serif"},{n:"Chic",shape:"arc",style:"d3",theme:2,font:"modern"}],
+  shop:[{n:"De barrio",shape:"rect",style:"d3",theme:5,font:"bold"},{n:"Moderna",shape:"cut",style:"light",theme:0,font:"modern"}]
+};
+const state = {shape:"rect",style:"d3",theme:0,font:"modern",cb:null,ca:null};
+let timer;
+
+function lum(h){const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)};return .2126*f(n>>16)+.7152*f((n>>8)&255)+.0722*f(n&255)}
+function seg(id, obj, key, label) {
+  const box = $(id);
+  Object.keys(obj).forEach(k => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = label ? label(obj[k]) : obj[k]; b.dataset.k = k;
+    b.onclick = () => { state[key] = k; render(true); };
+    box.appendChild(b);
+  });
+}
+seg("shapes", SHAPES, "shape"); seg("styles", STYLES, "style"); seg("fonts", FONTS, "font", v => v[0]);
+THEMES.forEach((t,i) => {
+  const b = document.createElement("button");
+  b.type = "button"; b.title = t.n; b.dataset.i = i; b.setAttribute("aria-label", "Color " + t.n);
+  b.style.setProperty("--a", t.b); b.style.setProperty("--b", t.a);
+  b.onclick = () => { state.theme = i; state.cb = state.ca = null; render(true); };
+  $("themes").appendChild(b);
+});
+$("cb").oninput = e => { state.cb = e.target.value; state.theme = -1; render(); };
+$("ca").oninput = e => { state.ca = e.target.value; state.theme = -1; render(); };
+
+function suggestions() {
+  const box = $("sugg"); box.innerHTML = "";
+  PRESETS[$("gtype").value].forEach(p => {
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = p.n;
+    b.onclick = () => { Object.assign(state, {shape:p.shape,style:p.style,theme:p.theme,font:p.font,cb:null,ca:null}); render(true); };
+    box.appendChild(b);
+  });
+}
+
+function fitName() {
+  const el = $("pname"); let size = 30; el.style.fontSize = size + "px";
+  while (el.scrollHeight > 86 && size > 13) { size--; el.style.fontSize = size + "px"; }
+}
+function qr(text) {
+  try { const q = qrcode(0, "M"); q.addData(text); q.make(); $("pqr").innerHTML = q.createSvgTag({cellSize:4, margin:0, scalable:true}); }
+  catch (e) { $("pqr").textContent = "QR"; }
+}
+
+function render(pop) {
+  const raw = $("gname").value.trim(), name = raw || "Tu Negocio";
+  const type = $("gtype").value, T = TYPES[type];
+  const base = THEMES[Math.max(state.theme,0)];
+  const b = state.cb || base.b, a = state.ca || base.a;
+  const light = state.style === "light";
+  const bg = light ? "#f7f5ef" : b;
+  const txt = lum(bg) > .45 ? "#1b1f1e" : "#ffffff";
+  const acc = light ? (lum(b) > .45 ? "#1b1f1e" : b) : a;
+  const plate = $("plate");
+  plate.className = "plate s-" + state.shape;
+  plate.style.setProperty("--pb", bg); plate.style.setProperty("--pt", txt); plate.style.setProperty("--pn", acc);
+  plate.style.setProperty("--pfont", FONTS[state.font][1]);
+  $("base").style.setProperty("--pn2", acc);
+  const fx = {
+    d3:"drop-shadow(0 5px 0 " + acc + ") drop-shadow(0 11px 0 rgba(0,0,0,.35)) drop-shadow(0 24px 20px rgba(0,0,0,.4))",
+    neon:"drop-shadow(0 0 3px " + acc + ") drop-shadow(0 0 22px " + acc + ")",
+    classic:"drop-shadow(0 20px 22px rgba(0,0,0,.45))",
+    light:"drop-shadow(0 6px 0 rgba(0,0,0,.18)) drop-shadow(0 22px 22px rgba(0,0,0,.4))"
+  };
+  $("pw").style.setProperty("--fx", fx[state.style === "d3" ? "d3" : state.style]);
+  $("pname").textContent = name; $("pbadge").textContent = T.icon;
+  $("pask").textContent = $("gslogan").value.trim() || T.ask;
+  if (pop === true) { plate.classList.remove("pop"); void plate.offsetWidth; plate.classList.add("pop"); }
+  fitName();
+  document.querySelectorAll("#shapes button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === state.shape));
+  document.querySelectorAll("#styles button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === state.style));
+  document.querySelectorAll("#fonts button").forEach(x => x.setAttribute("aria-pressed", x.dataset.k === state.font));
+  document.querySelectorAll("#themes button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.i === state.theme));
+  $("cb").value = b; $("ca").value = a;
+  const text = "Hola Favian, quiero la placa Terpek para mi " + T.label + (raw ? ": " + raw : "") +
+    ". Diseño: forma " + SHAPES[state.shape].toLowerCase() + ", estilo " + STYLES[state.style].toLowerCase() +
+    ", letra " + FONTS[state.font][0].toLowerCase() + ", colores " + b + " y " + a + ".";
+  $("gcta").href = waLink(text);
+  clearTimeout(timer); timer = setTimeout(() => qr(waLink(text)), 200);
+}
+
+$("gname").addEventListener("input", () => render());
+$("gslogan").addEventListener("input", () => render());
+$("gtype").addEventListener("change", () => { suggestions(); const p = PRESETS[$("gtype").value][0]; Object.assign(state,{shape:p.shape,style:p.style,theme:p.theme,font:p.font,cb:null,ca:null}); render(true); });
+$("shuffle").onclick = () => {
+  const pick = o => { const k = Object.keys(o); return k[Math.floor(Math.random()*k.length)]; };
+  Object.assign(state, {shape:pick(SHAPES), style:pick(STYLES), font:pick(FONTS), theme:Math.floor(Math.random()*THEMES.length), cb:null, ca:null});
+  render(true);
+};
+
+// Inclinación 3D al mover el mouse o el dedo
+const tilt = $("tilt"), pf = $("pf");
+tilt.addEventListener("pointermove", e => {
+  const r = tilt.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+  pf.style.transform = "rotateY(" + (x * 26) + "deg) rotateX(" + (-y * 22) + "deg)";
+});
+["pointerleave","pointercancel"].forEach(ev => tilt.addEventListener(ev, () => pf.style.transform = ""));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
+const p0 = PRESETS.food[0]; Object.assign(state, {shape:p0.shape,style:p0.style,theme:p0.theme,font:p0.font});
+suggestions(); render(true);
+</script>
+</body>
+</html>
